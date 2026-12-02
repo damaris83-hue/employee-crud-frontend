@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 
 import AddConsumer from "./crud/AddConsumer";
-import UpdateConsumer from "./crud/Updateconsumer";
+import UpdateConsumer from "./crud/UpdateConsumer";
 
 function VisionConsumer(){
     let [consumer, setConsumer] = useState([]);
