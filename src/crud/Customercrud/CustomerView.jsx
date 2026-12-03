@@ -1,7 +1,7 @@
 import { useEffect,useState } from "react";
 import axios from "axios";
 
-import AddCustomer from "./Addcustomer"
+import AddCustomer from "./AddCustomer"
 import UpdateCustomer from "./UpdateCustomer";
 
 function CustomerView(){
