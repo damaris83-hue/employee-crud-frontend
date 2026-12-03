@@ -1,10 +1,11 @@
 
-import VisionConsumer from "./VisionConsumer";
+import CustomerView from "./crud/Customercrud/CustomerView";
+
 
 
 function App() {
    return (
-    <VisionConsumer/>
+    <CustomerView/>
      ) }
 
 export default App;
