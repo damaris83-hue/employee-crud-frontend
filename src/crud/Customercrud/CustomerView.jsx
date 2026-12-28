@@ -1,34 +1,41 @@
 import { useEffect,useState } from "react";
 import axios from "axios";
+import Updatecustomer from "./UpdateCustomer";
+import { useNavigate } from "react-router-dom";
 
-import AddCustomer from "./AddCustomer"
-import UpdateCustomer from "./UpdateCustomer";
 
 function CustomerView(){
     let[customer, setcustomer]=useState([]);
     let[show,setShow]=useState("list");
     let[selected,setSelected]=useState(null);
-    
+    const navigate=useNavigate();
     useEffect (()=>{
        axios.get('http://localhost:8080/api/customer').then(res=>{
-        setcustomer(res.data);
+        setcustomer(res.data)
        }).catch(err=>{
            alert(err);
        })
 },[]);
 
+const  deleteCustomer = (id) => {
 
-//if add button clicked show addpage
-if (show === "add"){
-    return<AddCustomer onBack={()=>setShow("list")} onAdded={()=>("list")}/>
+   if(window.confirm("Are you sure to delete ?")) {
+     axios.delete(`http://localhost:8080/api/customer/${id}`).then(() => {
+        alert("Deleted Successfully");
+        window.location.reload();
+    }).catch((err) => {
+        alert(err);
+    })
+   }
+
 }
-//if update button clicked show updatepage
-if(show ==="update"){
-    return <updateCustomer Customer={selected} onBack={()=>setShow("list")} onupdated={()=>setShow("list")}/>
 
-    
+
+const updateCustomer = (id) => {
+
+    navigate("/update-customer/"+id);
+
 }
-
 
 return(
     <>
@@ -36,10 +43,7 @@ return(
         <div className="row">
             <div className ="col-md-12 py-5 text-center">
             <h2>Customer List</h2>
-
-             <button className="btn btn-primary mb-3" onClick={()=>setShow("list")}>+Addcustomer</button>
-
-    
+             <button onClick={()=>navigate("/add-customer")} className="btn btn-primary my-2">+ Add customer</button>
             <table className="table table-bordered">
             <thead>
                 <tr>
@@ -48,7 +52,7 @@ return(
                     <th>email</th>
                     <th>phone</th>
                     <th>product</th>
-
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -61,14 +65,15 @@ return(
                         <td>{customer.email}</td>
                         <td>{customer.phone}</td>
                         <td>{customer.product}</td>
+                         
                         <td>
-                            <button className="btn-btn-warning btn-sm" onClick={()=>{setSelected(customer);setShow("update");}}>update</button>
-                            
+                            <a href="#" onClick={() => updateCustomer(customer.id)} className="btn btn-warning me-2">Update</a>
+                        <a href="#" onClick={()=> deleteCustomer(customer.id)} className="btn btn-danger">Delete</a>
                         </td>
-                        <button onClick={()=>setShow("list")}>Back</button>
+                       
                     </tr>
                  ) )
-            }
+                }
         
                     </tbody>
                     </table>
